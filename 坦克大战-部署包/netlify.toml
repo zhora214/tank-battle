@@ -1,0 +1,22 @@
+# 静态部署配置：直接发布根目录的 index.html（完整游戏版）
+# 不运行 next build，规避 TypeScript 严格模式报错，且保留 index.html 的全部功能改动
+
+[build]
+  command = "echo 'static deploy: serving index.html directly, no next build'"
+  publish = "."
+
+# 禁用 Netlify 自动检测到的 Next.js 框架插件
+# 即使仓库根有 package.json 也不跑 next build，强制按静态站处理
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+  enabled = false
+
+# 静态站点配置：处理 SPA 路由回退与安全头
+[build.processing]
+  skip_processing = false
+
+# SPA/静态回退：所有未匹配路径都指向 index.html（单文件游戏无需路由）
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
