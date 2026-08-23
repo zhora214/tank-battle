@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Single eighth note ♪ -->
+  <ellipse cx="22" cy="48" rx="10" ry="7" fill="#1A1A1A" transform="rotate(-20 22 48)"/>
+  <rect x="29" y="10" width="3.5" height="40" fill="#1A1A1A"/>
+  <path d="M 32.5 10 Q 48 8 50 22 Q 46 18 32.5 22 Z" fill="#1A1A1A"/>
+</svg>
